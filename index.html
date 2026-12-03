@@ -110,6 +110,8 @@ button.art{border:0;padding:0;margin:0;width:100%;cursor:pointer;font:inherit;co
 .tiles .cap{margin:14px 0 0;cursor:pointer}
 .cap b{display:block;font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2}
 .cap span{display:block;font-size:12px;font-weight:500;color:var(--name);margin-top:4px}
+.cap i{display:block;font-family:"EB Garamond",Georgia,serif;font-size:16px;line-height:1.35;color:var(--mute);margin-top:6px}
+.cap:hover i,.entry:has(.art:hover) .cap i{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(18,16,17,.55);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .modal[hidden]{display:none}
 .sheet{position:relative;background:var(--bg);width:min(940px,100%);max-height:calc(100svh - 48px);overflow:auto;padding:clamp(28px,4vw,48px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
@@ -373,7 +375,9 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
     const cap = document.createElement('p'); cap.className = 'cap';
     const t = document.createElement('b'); t.textContent = en.querySelector('h3').textContent;
     const r = document.createElement('span'); r.textContent = en.querySelector('.role').textContent;
-    cap.append(t, r); en.querySelector('.art').after(cap);
+    const w = en.querySelector('.tag').textContent.trim().split(/\s+/);
+    const i = document.createElement('i'); i.textContent = w.slice(0, Math.min(7, Math.ceil(w.length * .6))).join(' ').replace(/[\s.,;:!?]+$/, '') + '…';
+    cap.append(t, r, i); en.querySelector('.art').after(cap);
     en.querySelector('.art').setAttribute('aria-label', 'Open ' + t.textContent);
     const go = () => open(en.id);
     en.querySelector('.art').addEventListener('click', go); cap.addEventListener('click', go);
