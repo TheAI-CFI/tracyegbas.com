@@ -41,7 +41,7 @@ a{color:inherit}
 main{margin-left:260px;padding:44px max(5vw,32px,env(safe-area-inset-right,0px)) 96px 4vw}
 .view{display:none}
 .view.on{display:block}
-.pair{display:grid;grid-template-columns:minmax(0,300px) minmax(0,420px);gap:clamp(28px,3.5vw,44px);align-items:start}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);max-width:1040px;gap:clamp(32px,5vw,72px);align-items:center}
 .portrait{margin:0;aspect-ratio:3/4;background:linear-gradient(160deg,var(--ph),color-mix(in srgb,var(--ph) 70%,var(--name) 12%));display:grid;place-items:end start;padding:14px}
 .portrait span{font-size:11px;color:var(--faint)}
 .portrait.has-img{padding:0;display:block}
@@ -49,7 +49,9 @@ main{margin-left:260px;padding:44px max(5vw,32px,env(safe-area-inset-right,0px))
 .col{max-width:440px}
 h2{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:12px 0 26px;letter-spacing:-.005em}
 .col p{margin:0 0 16px}
-.intro{font-size:17px;line-height:1.6;font-weight:400}
+.intro{font-family:"EB Garamond",Georgia,serif;font-size:clamp(24px,2.3vw,30px);line-height:1.3;font-weight:400;margin-bottom:24px!important}
+#v-about .col{max-width:520px}
+#v-about .col p:not(.intro){font-size:16px;line-height:1.8}
 .work{max-width:760px}
 .entry{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:32px;align-items:start;padding:0 0 40px;margin:0 0 40px;border-bottom:1px solid var(--rule);scroll-margin-top:40px}
 .entry:last-child{border:0;margin:0}
@@ -69,7 +71,7 @@ a.art:hover img{opacity:.88}
 audio{width:100%;max-width:440px;height:40px;margin:6px 0 4px;display:block}
 .mail{font-family:"EB Garamond",Georgia,serif;font-size:24px;text-decoration:none;border-bottom:1px solid var(--faint)}
 .mail:hover{border-color:var(--ink)}
-@media(max-width:1000px){.pair{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.entry{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px}}
+@media(max-width:1000px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entry{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px}}
 @media(max-width:760px){
 .side{position:static;width:auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));overflow:visible}
 .name{font-size:24px;margin-bottom:14px}
