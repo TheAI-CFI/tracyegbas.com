@@ -39,17 +39,17 @@ a{color:inherit}
 .nav ul a{line-height:1.9}
 .copy{margin-top:22px;font-size:11px;color:var(--faint)}
 main{margin-left:260px;padding:44px max(5vw,32px,env(safe-area-inset-right,0px)) 96px 4vw}
-.home{position:fixed;inset:0;z-index:30;background:#0e0c0d;color:#f1ece4;display:none;place-items:center;overflow:hidden}
+.home{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--ink);display:none;place-items:center;overflow:hidden}
 body.at-home .home{display:grid}
 body.at-home .side,body.at-home main{display:none}
 .home-bg{position:absolute;inset:0;width:100%;height:100%}
 .home-inner{position:relative;text-align:center;padding:24px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center}
-.home-inner::before{content:"";position:absolute;inset:-80px -140px;background:radial-gradient(closest-side,rgba(14,12,13,.78),rgba(14,12,13,0));z-index:-1}
-.home-name{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1.05;letter-spacing:.01em;margin:0 0 18px}
-.home-role{font-family:"EB Garamond",Georgia,serif;font-size:clamp(19px,2vw,23px);margin:0 0 clamp(56px,10vh,110px);color:#e3dbd0}
+.home-inner::before{content:"";position:absolute;inset:-80px -140px;background:radial-gradient(closest-side,var(--bg) 35%,color-mix(in srgb,var(--bg) 0%,transparent));z-index:-1}
+.home-name{font-family:"EB Garamond",Georgia,serif;font-weight:400;color:var(--ink);font-size:clamp(44px,6vw,72px);line-height:1.05;letter-spacing:.01em;margin:0 0 18px}
+.home-role{font-family:"EB Garamond",Georgia,serif;font-size:clamp(19px,2vw,23px);margin:0 0 clamp(56px,10vh,110px);color:var(--mute)}
 .home-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px clamp(20px,5vw,64px)}
-.home-links a{display:grid;place-items:center;min-width:100px;height:50px;padding:0 22px;background:#050405;border:1px solid rgba(241,236,228,.55);color:#f1ece4;text-decoration:none;font-size:12px;font-weight:400;letter-spacing:.04em;transition:background .2s,border-color .2s}
-.home-links a:hover,.home-links a:focus-visible{background:#f1ece4;color:#0e0c0d;border-color:#f1ece4}
+.home-links a{display:grid;place-items:center;min-width:100px;height:50px;padding:0 22px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);color:var(--ink);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:.04em;transition:background .2s,border-color .2s}
+.home-links a:hover,.home-links a:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.home-bg .drift{animation:drift 60s ease-in-out infinite alternate}}
 @keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
 .view{display:none}
@@ -312,7 +312,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
   const bg = document.getElementById('home-bg');
   {
     let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const cols = ['#c99a9a', '#8f9bb8', '#c9a46a', '#b58aa6', '#7fa3a0'];
+    const cols = ['#b07a7a', '#566075', '#b88a3e', '#8c6a86', '#5f8783'];
     let out = '<g class="drift">';
     for (let i = 0; i < 70; i++) {
       const c = cols[i % cols.length], y0 = 180 + rnd() * 640, a1 = 40 + rnd() * 140, f1 = 1 + rnd() * 2.2, ph = rnd() * 6.28, a2 = 10 + rnd() * 40, f2 = 4 + rnd() * 5, tilt = -0.25 + rnd() * 0.15;
@@ -322,7 +322,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         const y = y0 + tilt * (x - 800) + Math.sin(t * f1 + ph) * a1 + Math.sin(t * f2 + ph * 2) * a2;
         d += (x === -100 ? 'M' : 'L') + x + ' ' + y.toFixed(1);
       }
-      out += `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${(0.12 + rnd() * 0.35).toFixed(2)}" stroke-width="${(0.6 + rnd() * 1.6).toFixed(1)}"/>`;
+      out += `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${(0.08 + rnd() * 0.24).toFixed(2)}" stroke-width="${(0.6 + rnd() * 1.6).toFixed(1)}"/>`;
     }
     bg.innerHTML = out + '</g>';
   }
