@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2547"/><stop offset=".55" stop-color="#b7586a"/><stop offset=".9" stop-color="#f3ad6a"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe6b5" stop-opacity=".95"/><stop offset="1" stop-color="#ffbe72" stop-opacity="0"/></radialGradient>
+<radialGradient id="fur" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#e8b47a"/><stop offset="1" stop-color="#cf9058"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#sky)"/>
+<circle cx="300" cy="360" r="250" fill="url(#glow)"/>
+<g fill="#fff3d6" opacity=".7"><circle cx="70" cy="200" r="2"/><circle cx="530" cy="170" r="2.4"/><circle cx="110" cy="290" r="1.6"/><circle cx="500" cy="280" r="1.8"/><circle cx="545" cy="80" r="1.6"/><circle cx="60" cy="90" r="1.4"/></g>
+<path d="M0 520 C 120 480 220 486 300 500 C 390 516 480 480 600 500 L600 600 L0 600Z" fill="#6a3150"/>
+<path d="M0 560 C 140 535 260 540 340 552 C 450 566 520 548 600 556 L600 600 L0 600Z" fill="#4a2240"/>
+<!-- tail -->
+<path d="M410 520 C 470 520 500 480 488 440 C 482 420 500 410 512 424 C 532 452 516 548 420 552 Z" fill="#cf9058"/>
+<path d="M488 440 C 484 424 498 412 512 424 C 520 434 518 446 512 452 C 506 440 496 436 488 440Z" fill="#5a3528"/>
+<!-- body -->
+<ellipse cx="300" cy="500" rx="120" ry="80" fill="url(#fur)"/>
+<ellipse cx="300" cy="500" rx="58" ry="62" fill="#fbe9d2"/>
+<!-- paws -->
+<g fill="#f6dcc0"><ellipse cx="248" cy="560" rx="40" ry="26"/><ellipse cx="352" cy="560" rx="40" ry="26"/></g>
+<g stroke="#c98d5c" stroke-width="3" stroke-linecap="round"><path d="M238 548 v12 M256 548 v12"/><path d="M342 548 v12 M360 548 v12"/></g>
+<!-- ears -->
+<g><circle cx="190" cy="232" r="46" fill="#5a3528"/><circle cx="194" cy="238" r="40" fill="#cf9058"/><circle cx="198" cy="244" r="24" fill="#f4b3a8"/>
+<circle cx="410" cy="232" r="46" fill="#5a3528"/><circle cx="406" cy="238" r="40" fill="#cf9058"/><circle cx="402" cy="244" r="24" fill="#f4b3a8"/></g>
+<!-- head -->
+<ellipse cx="300" cy="335" rx="152" ry="130" fill="url(#fur)"/>
+<path d="M300 212 c -10 14 -10 30 0 42 c 10 -12 10 -28 0 -42z" fill="#c07f4a" opacity=".6"/>
+<!-- muzzle -->
+<ellipse cx="270" cy="392" rx="48" ry="38" fill="#fbe9d2"/><ellipse cx="330" cy="392" rx="48" ry="38" fill="#fbe9d2"/><ellipse cx="300" cy="420" rx="40" ry="26" fill="#fbe9d2"/>
+<!-- tear marks -->
+<g fill="none" stroke="#7a4a32" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M262 350 C 258 366 250 372 236 376"/><path d="M338 350 C 342 366 350 372 364 376"/></g>
+<!-- eyes -->
+<g><ellipse cx="240" cy="318" rx="34" ry="40" fill="#fff"/><ellipse cx="244" cy="322" rx="28" ry="34" fill="#e2a93e"/><ellipse cx="246" cy="324" rx="20" ry="26" fill="#2a1a17"/><circle cx="236" cy="310" r="9" fill="#fff"/><circle cx="254" cy="336" r="4" fill="#fff"/>
+<ellipse cx="360" cy="318" rx="34" ry="40" fill="#fff"/><ellipse cx="356" cy="322" rx="28" ry="34" fill="#e2a93e"/><ellipse cx="354" cy="324" rx="20" ry="26" fill="#2a1a17"/><circle cx="346" cy="310" r="9" fill="#fff"/><circle cx="364" cy="336" r="4" fill="#fff"/></g>
+<!-- brows -->
+<g stroke="#7a4a32" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"><path d="M222 268 q 18 -10 34 0"/><path d="M344 268 q 18 -10 34 0"/></g>
+<!-- blush -->
+<g fill="#f08c8c" opacity=".45"><ellipse cx="190" cy="384" rx="26" ry="15"/><ellipse cx="410" cy="384" rx="26" ry="15"/></g>
+<!-- nose + mouth -->
+<path d="M282 368 q18 -8 36 0 q-4 14 -18 18 q-14 -4 -18 -18z" fill="#e57f86"/>
+<path d="M300 386 v8 M300 394 q -12 16 -26 6 M300 394 q 12 16 26 6" fill="none" stroke="#5a3528" stroke-width="4" stroke-linecap="round"/>
+<path d="M290 404 q10 14 20 0z" fill="#f4a3a8"/>
+<g fill="#c99a78"><circle cx="252" cy="398" r="3"/><circle cx="240" cy="388" r="3"/><circle cx="256" cy="384" r="3"/><circle cx="348" cy="398" r="3"/><circle cx="360" cy="388" r="3"/><circle cx="344" cy="384" r="3"/></g>
+<text x="300" y="96" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="84" letter-spacing="-2" fill="#fff4dc">P-22</text>
+<text x="300" y="130" text-anchor="middle" font-family="Inter" font-weight="500" font-size="17" letter-spacing=".5" fill="#ffe0c2">The mountain lion of Griffith Park</text>
+</svg>
