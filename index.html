@@ -44,6 +44,7 @@ main{margin-left:260px;padding:44px max(5vw,32px,env(safe-area-inset-right,0px))
 .pair{display:grid;grid-template-columns:minmax(0,300px) minmax(0,420px);gap:clamp(28px,3.5vw,44px);align-items:start}
 .portrait{margin:0;aspect-ratio:3/4;background:linear-gradient(160deg,var(--ph),color-mix(in srgb,var(--ph) 70%,var(--name) 12%));display:grid;place-items:end start;padding:14px}
 .portrait span{font-size:11px;color:var(--faint)}
+.portrait.has-img{padding:0;display:block}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .col{max-width:440px}
 h2{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:12px 0 26px;letter-spacing:-.005em}
@@ -109,7 +110,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
     <div class="pair">
       <!-- Portrait placeholder. When the photo is ready, replace the <span> with:
            <img src="images/tracy.jpg" alt="Portrait of Tracy Egbas"> and remove the padding on .portrait -->
-      <figure class="portrait" aria-label="Portrait to be added"><span>Portrait</span></figure>
+      <figure class="portrait has-img"><img src="images/tracy.jpg" alt="Tracy Egbas sitting on a park bench in a mustard knit hat"></figure>
       <div class="col">
         <h2>About</h2>
         <p class="intro">I'm a storyteller, writer, and creative producer interested in stories that challenge perspectives.</p>
