@@ -86,8 +86,13 @@ a.art:hover img{opacity:.88}
 .go:hover{border-color:var(--ink)}
 .listen{font-size:13px;font-weight:500;color:var(--name);margin:18px 0 4px!important}
 audio{width:100%;max-width:440px;height:40px;margin:6px 0 4px;display:block}
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);max-width:900px;margin-top:clamp(40px,6vw,72px)}
-.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+#v-contact.on{display:grid;align-items:end;min-height:calc(100svh - 88px);padding:clamp(28px,5vw,64px);background:linear-gradient(180deg,rgba(25,8,10,.15) 0%,rgba(25,8,10,.35) 45%,rgba(25,8,10,.78) 100%),url(images/contact-bg.jpg?v=3) 58% 40%/cover;color:#fbf1ea}
+#v-contact h2{color:#fff;font-size:clamp(36px,4vw,52px)}
+#v-contact .col{max-width:560px}
+#v-contact .col p{font-size:17px;color:#f3e4dc}
+#v-contact .mail{color:#fff;border-color:rgba(255,255,255,.6);font-size:clamp(26px,3vw,34px)}
+#v-contact .mail:hover{border-color:#fff}
+@media(max-width:760px){#v-contact.on{min-height:calc(100svh - 150px);margin:0 calc(-1*max(5vw,16px))}}
 .mail{font-family:"EB Garamond",Georgia,serif;font-size:24px;text-decoration:none;border-bottom:1px solid var(--faint)}
 .mail:hover{border-color:var(--ink)}
 .writing-list{max-width:620px;margin:0 auto;text-align:center}
@@ -298,11 +303,6 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
       <h2>Contact</h2>
       <p>For collaborations, commissions, or just to chat about an idea, you can reach me at</p>
       <a class="mail" href="mailto:tracyegbas@gmail.com">tracyegbas@gmail.com</a>
-    </div>
-    <div class="photos">
-      <img src="images/contact-ambies.jpg?v=3" alt="Tracy Egbas on the red carpet at the Ambies podcast awards">
-      <img src="images/contact-usc.jpg?v=3" alt="Tracy Egbas speaking into a microphone at a USC Annenberg event">
-      <img src="images/contact-dance.jpg?v=3" alt="Tracy Egbas dancing in red light, blurred in motion">
     </div>
   </section>
 
