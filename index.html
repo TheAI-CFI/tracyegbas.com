@@ -75,6 +75,26 @@ a.art:hover img{opacity:.88}
 audio{width:100%;max-width:440px;height:40px;margin:6px 0 4px;display:block}
 .mail{font-family:"EB Garamond",Georgia,serif;font-size:24px;text-decoration:none;border-bottom:1px solid var(--faint)}
 .mail:hover{border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;max-width:920px}
+.tiles .entry{display:block;padding:0;margin:0;border:0}
+.tiles .entry>div{display:none}
+button.art{border:0;padding:0;margin:0;width:100%;cursor:pointer;font:inherit;color:inherit}
+.tiles .art img{transition:transform .35s ease,opacity .2s}
+.tiles .art:hover img,.tiles .art:focus-visible img{transform:scale(1.03)}
+.tiles .art:focus-visible{outline:2px solid var(--name);outline-offset:3px}
+.tiles .cap{margin:14px 0 0;cursor:pointer}
+.cap b{display:block;font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2}
+.cap span{display:block;font-size:12px;font-weight:500;color:var(--name);margin-top:4px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(18,16,17,.55);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.modal[hidden]{display:none}
+.sheet{position:relative;background:var(--bg);width:min(940px,100%);max-height:calc(100svh - 48px);overflow:auto;padding:clamp(28px,4vw,48px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.sheet .entry{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,44px);border:0;margin:0;padding:0}
+.sheet .art{max-width:none}
+.x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:28px;line-height:1;cursor:pointer}
+.x:hover{color:var(--ink)}
+body.locked{overflow:hidden}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sheet .entry{grid-template-columns:minmax(0,1fr)}.sheet .art{max-width:260px}.tiles{gap:28px 16px}.tiles .art{max-width:none}.cap b{font-size:17px}}
 @media(max-width:1000px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entry{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px}}
 @media(max-width:760px){
 .side{position:static;width:auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));overflow:visible}
@@ -126,10 +146,11 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
   </section>
 
   <section class="view" id="v-projects">
-    <div class="work">
+    <div class="work work-tiles">
       <h2>Projects</h2>
+      <div class="tiles">
       <article class="entry" id="twin-flames">
-        <a class="art" href="https://podcasts.apple.com/us/podcast/twin-flames/id1609466357" target="_blank" rel="noopener"><img src="images/twin.jpg?v=3" alt="Twin Flames cover art"></a>
+        <button class="art" type="button"><img src="images/twin.jpg?v=3" alt="Twin Flames cover art"></button>
         <div>
           <h3>Twin Flames</h3>
           <p class="tag">How far are you willing to go to find true love?</p>
@@ -141,7 +162,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="happily-never-after">
-        <a class="art" href="https://podcasts.apple.com/us/podcast/happily-never-after-dan-and-nancy/id1743266064" target="_blank" rel="noopener"><img src="images/hna.jpg?v=3" alt="Happily Never After cover art"></a>
+        <button class="art" type="button"><img src="images/hna.jpg?v=3" alt="Happily Never After cover art"></button>
         <div>
           <h3>Happily Never After: Dan and Nancy</h3>
           <p class="tag">A true-crime story told through an unusual blend of reporting and fiction.</p>
@@ -152,7 +173,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="p22">
-        <div class="art soon-art"><span class="soon-flag">Coming soon</span><img src="images/p22.jpg?v=3" alt="P-22 cover art: a mountain lion on a ridge at sunset"></div>
+        <button class="art soon-art" type="button"><span class="soon-flag">Coming soon</span><img src="images/p22.jpg?v=3" alt="P-22 cover art: a mountain lion on a ridge at sunset"></button>
         <div>
           <p class="soon">Coming soon · Not yet released</p>
           <h3>P22</h3>
@@ -165,7 +186,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="aliens">
-        <div class="art soon-art"><span class="soon-flag">Coming soon</span><img src="images/aliens.jpg?v=3" alt="The Aliens Are Here cover art: five boys under a glowing light in the night sky"></div>
+        <button class="art soon-art" type="button"><span class="soon-flag">Coming soon</span><img src="images/aliens.jpg?v=3" alt="The Aliens Are Here cover art: five boys under a glowing light in the night sky"></button>
         <div>
           <p class="soon">Coming soon · Not yet released</p>
           <h3>The Aliens Are Here</h3>
@@ -176,7 +197,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="exposed">
-        <a class="art" href="https://podcasts.apple.com/us/podcast/exposed-cover-up-at-columbia-university/id1704893895" target="_blank" rel="noopener"><img src="images/exposed.jpg?v=3" alt="Exposed: Cover-Up at Columbia University cover art"></a>
+        <button class="art" type="button"><img src="images/exposed.jpg?v=3" alt="Exposed: Cover-Up at Columbia University cover art"></button>
         <div>
           <h3>Exposed: Cover-Up at Columbia University</h3>
           <p class="tag">A six-part investigation into an alleged cover-up at one of America's most prominent universities.</p>
@@ -187,7 +208,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="a-braver-way">
-        <a class="art" href="https://www.youtube.com/@ABraverWay" target="_blank" rel="noopener"><img src="images/braver.jpg?v=3" alt="A Braver Way artwork"></a>
+        <button class="art" type="button"><img src="images/braver.jpg?v=3" alt="A Braver Way artwork"></button>
         <div>
           <h3>A Braver Way</h3>
           <p class="tag">A conversational show exploring how we can meet difficult political moments with greater curiosity.</p>
@@ -197,6 +218,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
           <a class="go" href="https://www.youtube.com/@ABraverWay" target="_blank" rel="noopener">Watch on YouTube</a>
         </div>
       </article>
+    </div>
     </div>
   </section>
 
@@ -253,10 +275,13 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
   <p class="mobile-copy">© <span class="yr">2026</span> Tracy Egbas</p>
 </main>
 
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Project details">
+  <div class="sheet"><button class="x" type="button" aria-label="Close">×</button><div id="sheet-body"></div></div>
+</div>
+
 <script>
 {
   const views = ['about', 'projects', 'writing', 'contact'];
-  let pending = null;
   const show = () => {
     const h = location.hash.slice(1);
     const v = views.includes(h) ? h : 'about';
@@ -265,16 +290,48 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
       if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (pending) { document.getElementById(pending).scrollIntoView(); pending = null; }
-    else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', show);
   show();
+  const modal = document.getElementById('modal'), body = document.getElementById('sheet-body');
+  let lastFocus = null;
+  const open = id => {
+    const src = document.getElementById(id); if (!src) return;
+    const c = src.cloneNode(true); c.removeAttribute('id');
+    c.querySelector('.cap')?.remove();
+    const btn = c.querySelector('button.art');
+    if (btn) { const d = document.createElement('div'); d.className = btn.className; d.innerHTML = btn.innerHTML; btn.replaceWith(d); }
+    body.replaceChildren(c);
+    lastFocus = document.activeElement;
+    modal.hidden = false; document.body.classList.add('locked');
+    modal.querySelector('.sheet').scrollTop = 0;
+    modal.querySelector('.x').focus();
+  };
+  const close = () => {
+    if (modal.hidden) return;
+    body.querySelectorAll('audio').forEach(a => a.pause());
+    modal.hidden = true; document.body.classList.remove('locked');
+    lastFocus?.focus?.();
+  };
+  modal.querySelector('.x').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.querySelectorAll('.tiles .entry').forEach(en => {
+    const cap = document.createElement('p'); cap.className = 'cap';
+    const t = document.createElement('b'); t.textContent = en.querySelector('h3').textContent;
+    const r = document.createElement('span'); r.textContent = en.querySelector('.role').textContent;
+    cap.append(t, r); en.querySelector('.art').after(cap);
+    en.querySelector('.art').setAttribute('aria-label', 'Open ' + t.textContent);
+    const go = () => open(en.id);
+    en.querySelector('.art').addEventListener('click', go); cap.addEventListener('click', go);
+  });
   document.querySelectorAll('[data-to]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    if (location.hash !== '#projects') { pending = a.dataset.to; location.hash = 'projects'; }
-    else document.getElementById(a.dataset.to).scrollIntoView({behavior: 'smooth'});
+    if (location.hash !== '#projects') location.hash = 'projects';
+    open(a.dataset.to);
   }));
+  window.addEventListener('hashchange', close);
   document.querySelectorAll('.yr').forEach(s => s.textContent = new Date().getFullYear());
 }
 </script>
