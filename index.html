@@ -61,6 +61,9 @@ h2{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-h
 a.art:hover img{opacity:.88}
 .art.tall{aspect-ratio:360/463;background:#fff}
 .art.type{display:grid;place-items:end start;padding:16px;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:22px;line-height:1.15;color:var(--mute);background:linear-gradient(160deg,var(--ph),color-mix(in srgb,var(--ph) 70%,var(--name) 12%))}
+.soon-art{position:relative}
+.soon-flag{position:absolute;left:10px;bottom:10px;z-index:1;background:rgba(20,18,19,.78);color:#f3efe8;font-size:11px;font-weight:500;letter-spacing:.04em;padding:4px 9px;border-radius:2px}
+.soon{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--name);border:1px solid color-mix(in srgb,var(--name) 45%,transparent);border-radius:2px;padding:2px 8px;margin:0 0 10px!important}
 .entry h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;margin:0 0 4px}
 .tag{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:18px;line-height:1.4;color:var(--mute);margin:0 0 12px}
 .role{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--name);margin:0 0 10px}
@@ -149,8 +152,9 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="p22">
-        <div class="art"><img src="images/p22.jpg?v=3" alt="P-22 cover art: a mountain lion on a ridge at sunset"></div>
+        <div class="art soon-art"><span class="soon-flag">Coming soon</span><img src="images/p22.jpg?v=3" alt="P-22 cover art: a mountain lion on a ridge at sunset"></div>
         <div>
+          <p class="soon">Coming soon · Not yet released</p>
           <h3>P22</h3>
           <p class="tag">A mountain lion, a wildlife biologist, and the unlikely story of how they changed Los Angeles.</p>
           <p class="role">Show Development &amp; Pilot Production</p>
@@ -161,8 +165,9 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         </div>
       </article>
       <article class="entry" id="aliens">
-        <div class="art"><img src="images/aliens.jpg?v=3" alt="The Aliens Are Here cover art: five boys under a glowing light in the night sky"></div>
+        <div class="art soon-art"><span class="soon-flag">Coming soon</span><img src="images/aliens.jpg?v=3" alt="The Aliens Are Here cover art: five boys under a glowing light in the night sky"></div>
         <div>
+          <p class="soon">Coming soon · Not yet released</p>
           <h3>The Aliens Are Here</h3>
           <p class="tag">Five teenage boys. One encounter with the unknown. And a story that would change their lives.</p>
           <p class="role">Senior Producer</p>
