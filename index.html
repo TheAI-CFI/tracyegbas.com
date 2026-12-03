@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tracy Egbas</title>
+<meta name="description" content="Tracy Egbas: storyteller, writer and creative producer working across narrative audio, fiction and live storytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a writer's portfolio in the manner of a quiet printed monograph
+   IDEA a gallery wall: a fixed sidebar label, one image, one short column of text
+   PICTURE the portrait (placeholder until photos arrive) beside the About text; cover art beside each project
+   COLOUR soft paper ground (not bright white), near-black ink, slate for the name; dark theme is the same at night
+   TYPE EB Garamond (name, headings) + Work Sans light (text, nav)
+   LAYOUT laptop: fixed left sidebar, then image column and text column; phone: name and nav on top, image, then text */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1ee,#1a1819);
+--ink:light-dark(#1d1b1c,#e6e1db);
+--mute:light-dark(#6a6668,#9d9792);
+--faint:light-dark(#a6a1a0,#625d5d);
+--name:light-dark(#566075,#aab3c6);
+--rule:light-dark(#dcd8d3,#2f2b2d);
+--ph:light-dark(#e2ded9,#262325)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.75 "Work Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:"EB Garamond",Georgia,serif}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;padding:72px 0 40px max(44px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;overflow-y:auto}
+.name{font-size:28px;line-height:1.1;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--name);text-decoration:none;margin:0 0 44px;display:block}
+.nav{list-style:none;margin:0;padding:0;font-size:15px;font-weight:400}
+.nav>li{margin-bottom:4px}
+.nav a{text-decoration:none;color:var(--mute);line-height:2;transition:color .15s}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current=page]{color:var(--ink)}
+.nav ul{list-style:none;margin:0 0 6px;padding:0 0 0 12px;font-size:14px}
+.nav ul a{line-height:1.9}
+.copy{margin-top:22px;font-size:11px;color:var(--faint)}
+main{margin-left:260px;padding:44px max(5vw,32px,env(safe-area-inset-right,0px)) 96px 4vw}
+.view{display:none}
+.view.on{display:block}
+.pair{display:grid;grid-template-columns:minmax(0,300px) minmax(0,420px);gap:clamp(28px,3.5vw,44px);align-items:start}
+.portrait{margin:0;aspect-ratio:3/4;background:linear-gradient(160deg,var(--ph),color-mix(in srgb,var(--ph) 70%,var(--name) 12%));display:grid;place-items:end start;padding:14px}
+.portrait span{font-size:11px;color:var(--faint)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.col{max-width:440px}
+h2{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:12px 0 26px;letter-spacing:-.005em}
+.col p{margin:0 0 16px}
+.intro{font-size:17px;line-height:1.6;font-weight:400}
+.work{max-width:760px}
+.entry{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:32px;align-items:start;padding:0 0 40px;margin:0 0 40px;border-bottom:1px solid var(--rule);scroll-margin-top:40px}
+.entry:last-child{border:0;margin:0}
+.entry.text{grid-template-columns:minmax(0,1fr)}
+.art{display:block;aspect-ratio:1;background:var(--ph);overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+a.art:hover img{opacity:.88}
+.art.tall{aspect-ratio:360/463;background:#fff}
+.art.type{display:grid;place-items:end start;padding:16px;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:22px;line-height:1.15;color:var(--mute);background:linear-gradient(160deg,var(--ph),color-mix(in srgb,var(--ph) 70%,var(--name) 12%))}
+.entry h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;margin:0 0 4px}
+.tag{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:18px;line-height:1.4;color:var(--mute);margin:0 0 12px}
+.role{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--name);margin:0 0 10px}
+.entry p{margin:0 0 12px}
+.note{font-weight:400}
+.go{display:inline-block;margin-top:4px;font-size:13px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--faint);color:var(--ink)}
+.go:hover{border-color:var(--ink)}
+audio{width:100%;max-width:440px;height:40px;margin:6px 0 4px;display:block}
+.mail{font-family:"EB Garamond",Georgia,serif;font-size:24px;text-decoration:none;border-bottom:1px solid var(--faint)}
+.mail:hover{border-color:var(--ink)}
+@media(max-width:1000px){.pair{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.entry{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px}}
+@media(max-width:760px){
+.side{position:static;width:auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));overflow:visible}
+.name{font-size:24px;margin-bottom:14px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.nav ul,.copy{display:none}
+main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max(5vw,16px,env(safe-area-inset-left,0px))}
+.pair{grid-template-columns:minmax(0,1fr)}
+.portrait{max-width:360px}
+.mobile-copy{display:block}}
+@media(max-width:520px){.entry{grid-template-columns:minmax(0,1fr);gap:18px}.art{max-width:240px}.art.type{max-width:240px}}
+.mobile-copy{display:none;font-size:11px;color:var(--faint);margin-top:48px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <a class="name serif" href="#about">Tracy<br>Egbas</a>
+  <ul class="nav">
+    <li><a href="#projects">Projects</a>
+      <ul>
+        <li><a href="#projects" data-to="twin-flames">Twin Flames</a></li>
+        <li><a href="#projects" data-to="happily-never-after">Happily Never After</a></li>
+        <li><a href="#projects" data-to="p22">P22</a></li>
+        <li><a href="#projects" data-to="aliens">The Aliens Are Here</a></li>
+        <li><a href="#projects" data-to="exposed">Exposed</a></li>
+        <li><a href="#projects" data-to="a-braver-way">A Braver Way</a></li>
+      </ul>
+    </li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="copy">© <span class="yr">2026</span> Tracy Egbas</p>
+</aside>
+
+<main>
+  <section class="view" id="v-about">
+    <div class="pair">
+      <!-- Portrait placeholder. When the photo is ready, replace the <span> with:
+           <img src="images/tracy.jpg" alt="Portrait of Tracy Egbas"> and remove the padding on .portrait -->
+      <figure class="portrait" aria-label="Portrait to be added"><span>Portrait</span></figure>
+      <div class="col">
+        <h2>About</h2>
+        <p class="intro">I'm a storyteller, writer, and creative producer interested in stories that challenge perspectives.</p>
+        <p>With a background in film, creative writing, and narrative audio, I work across formats, from narrative and non-narrative audio to fiction and live storytelling. I'm interested in exploring new ways to bring ideas and stories to life.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-projects">
+    <div class="work">
+      <h2>Projects</h2>
+      <article class="entry" id="twin-flames">
+        <a class="art" href="https://podcasts.apple.com/us/podcast/twin-flames/id1609466357" target="_blank" rel="noopener"><img src="images/twin.jpg" alt="Twin Flames cover art"></a>
+        <div>
+          <h3>Twin Flames</h3>
+          <p class="tag">How far are you willing to go to find true love?</p>
+          <p class="role">Lead Producer &amp; Editor</p>
+          <p>A narrative series about the consequences of an online spiritual community's promise to match its followers with their soulmates.</p>
+          <p>Led the creative process from initial reporting and story development through production and final edit, shaping the investigation into a cohesive narrative.</p>
+          <p class="note">The series reached No. 1 on the Apple Podcasts charts.</p>
+          <a class="go" href="https://podcasts.apple.com/us/podcast/twin-flames/id1609466357" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
+        </div>
+      </article>
+      <article class="entry" id="happily-never-after">
+        <a class="art" href="https://podcasts.apple.com/us/podcast/happily-never-after-dan-and-nancy/id1743266064" target="_blank" rel="noopener"><img src="images/hna.jpg" alt="Happily Never After cover art"></a>
+        <div>
+          <h3>Happily Never After: Dan and Nancy</h3>
+          <p class="tag">A true-crime story told through an unusual blend of reporting and fiction.</p>
+          <p class="role">Senior Producer</p>
+          <p>Senior producer on <em>Happily Never After: Dan and Nancy</em>, a true-crime series that combines investigative reporting with a fictional component adapted from the author's novels.</p>
+          <p>Alongside leading reporting on the story, I helped develop and execute the scripted elements, including writing, casting, and working with voice actors. The project offered an opportunity to explore how fiction could expand the possibilities of a nonfiction story.</p>
+          <a class="go" href="https://podcasts.apple.com/us/podcast/happily-never-after-dan-and-nancy/id1743266064" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
+        </div>
+      </article>
+      <article class="entry" id="p22">
+        <div class="art type" aria-hidden="true">P22</div>
+        <div>
+          <h3>P22</h3>
+          <p class="tag">A mountain lion, a wildlife biologist, and the unlikely story of how they changed Los Angeles.</p>
+          <p class="role">Show Development &amp; Pilot Production</p>
+          <p>Led the development of an original series for kids and families about P-22, the mountain lion who made his home in Los Angeles's Griffith Park, and Miguel Ordeñana, the wildlife biologist who first identified him and helped transform the city's understanding of urban wildlife.</p>
+          <p>Developed the initial proof of concept, from research and narrative structure to scripting and production of a sound-designed pilot. Created a hybrid format, weaving documentary storytelling with an imaginative sequence told from the perspective of a young mountain lion.</p>
+        </div>
+      </article>
+      <article class="entry" id="aliens">
+        <div class="art type" aria-hidden="true">The Aliens Are Here</div>
+        <div>
+          <h3>The Aliens Are Here</h3>
+          <p class="tag">Five teenage boys. One encounter with the unknown. And a story that would change their lives.</p>
+          <p class="role">Senior Producer</p>
+          <p>Senior producer on <em>The Aliens Are Here</em>, a science-fiction narrative series about five teenage boys in Sacramento whose encounter with extraterrestrial visitors changed the course of their lives.</p>
+          <p>Led the creative development of the series, shaping the reporting into an immersive, cinematic narrative. The ambition was to bring the atmosphere and imaginative scope of science fiction to a true story, building suspense, a vivid sense of place, and a world that listeners could disappear into.</p>
+        </div>
+      </article>
+      <article class="entry" id="exposed">
+        <a class="art" href="https://podcasts.apple.com/us/podcast/exposed-cover-up-at-columbia-university/id1704893895" target="_blank" rel="noopener"><img src="images/exposed.jpg" alt="Exposed: Cover-Up at Columbia University cover art"></a>
+        <div>
+          <h3>Exposed: Cover-Up at Columbia University</h3>
+          <p class="tag">A six-part investigation into an alleged cover-up at one of America's most prominent universities.</p>
+          <p class="role">Story Editor</p>
+          <p>Transformed complex reporting into a compelling six-episode narrative: identifying the central story, bringing clarity to its many threads, and building an engaging arc that could sustain listeners across the series.</p>
+          <p class="note">The series received an Edward R. Murrow Award.</p>
+          <a class="go" href="https://podcasts.apple.com/us/podcast/exposed-cover-up-at-columbia-university/id1704893895" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
+        </div>
+      </article>
+      <article class="entry" id="a-braver-way">
+        <a class="art" href="https://www.youtube.com/@ABraverWay" target="_blank" rel="noopener"><img src="images/braver.jpg" alt="A Braver Way artwork"></a>
+        <div>
+          <h3>A Braver Way</h3>
+          <p class="tag">A conversational show exploring how we can meet difficult political moments with greater curiosity.</p>
+          <p class="role">Senior Producer</p>
+          <p>Senior producer on <em>A Braver Way</em>, where I helped lead the transformation of the show from a narrative series into a conversational format.</p>
+          <p>Worked with the team to reimagine the show's format, tone, and creative direction, then led production of each episode, translating that new vision into an ongoing series.</p>
+          <a class="go" href="https://www.youtube.com/@ABraverWay" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="v-writing">
+    <div class="work">
+      <h2>Writing</h2>
+      <article class="entry">
+        <div class="art type" aria-hidden="true">Something Lurking in the Dark</div>
+        <div>
+          <h3>Something Lurking in the Dark</h3>
+          <p class="role">Live Storytelling · The Moth</p>
+          <p>A story I developed and performed for The Moth, about fear, mortality, and our relationship with the unknown.</p>
+          <audio controls preload="none" src="audio/something-lurking-in-the-dark.mp3" aria-label="Listen to Something Lurking in the Dark"></audio>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="art type" aria-hidden="true">An Unexpected Visitor</div>
+        <div>
+          <h3>An Unexpected Visitor</h3>
+          <p class="role">Fiction · Short Story</p>
+          <p>A short story told through the eyes of a young child, whose ordinary village life is interrupted by the arrival of a stranger.</p>
+          <a class="go" href="https://tracyegbas.substack.com/p/an-unexpected-visitor" target="_blank" rel="noopener">Read on Substack</a>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="art tall" href="https://tracyegbas.substack.com/cp/199404310" target="_blank" rel="noopener"><img src="images/crone.jpg" alt="Illustration of an old woman in profile"></a>
+        <div>
+          <h3>The Crone Who Wants to Claim Your Face</h3>
+          <p class="role">Collaborative Writing · Conversation</p>
+          <p>An excerpt from a conversation about aging, beauty, and the fear of being taken over by something that no longer feels like you.</p>
+          <a class="go" href="https://tracyegbas.substack.com/cp/199404310" target="_blank" rel="noopener">Watch on Substack</a>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="art type" aria-hidden="true">The Birth of Good and Evil</div>
+        <div>
+          <h3>The Birth of Good and Evil</h3>
+          <p class="role">Fiction · Mythological Retelling</p>
+          <p>A retelling of the Garden of Eden from the serpent's perspective.</p>
+          <a class="go" href="https://tracyegbas.substack.com/p/the-birth-of-good-and-evil" target="_blank" rel="noopener">Read on Substack</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="v-contact">
+    <div class="col">
+      <h2>Contact</h2>
+      <p>For collaborations, commissions, or just to chat about an idea, you can reach me at</p>
+      <a class="mail" href="mailto:tracyegbas@gmail.com">tracyegbas@gmail.com</a>
+    </div>
+  </section>
+
+  <p class="mobile-copy">© <span class="yr">2026</span> Tracy Egbas</p>
+</main>
+
+<script>
+{
+  const views = ['about', 'projects', 'writing', 'contact'];
+  let pending = null;
+  const show = () => {
+    const h = location.hash.slice(1);
+    const v = views.includes(h) ? h : 'about';
+    views.forEach(n => document.getElementById('v-' + n).classList.toggle('on', n === v));
+    document.querySelectorAll('.nav > li > a').forEach(a => {
+      if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (pending) { document.getElementById(pending).scrollIntoView(); pending = null; }
+    else window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+  document.querySelectorAll('[data-to]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (location.hash !== '#projects') { pending = a.dataset.to; location.hash = 'projects'; }
+    else document.getElementById(a.dataset.to).scrollIntoView({behavior: 'smooth'});
+  }));
+  document.querySelectorAll('.yr').forEach(s => s.textContent = new Date().getFullYear());
+}
+</script>
+</body>
+</html>
