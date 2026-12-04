@@ -127,7 +127,7 @@ body.locked{overflow:hidden}
 @media(max-width:760px){
 .side{position:static;width:auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));overflow:visible}
 .name{font-size:24px;margin-bottom:14px}
-.nav{display:flex;flex-wrap:wrap;gap:4px 14px}.nav>li>a{font-size:15px}
+.nav{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 28px}.nav>li>a{font-size:15px}
 .nav ul,.copy{display:none}
 main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max(5vw,16px,env(safe-area-inset-left,0px))}
 .pair{grid-template-columns:minmax(0,1fr)}
@@ -168,7 +168,7 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         <li><a href="#projects" data-to="toshiko">Toshiko</a></li>
       </ul>
     </li>
-    <li><a href="#writing">Writing</a></li>
+    <li><a href="#writing">Creative Projects</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -296,7 +296,6 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
 
   <section class="view" id="v-writing">
     <div class="work writing-list">
-      <h2>Writing</h2>
       <article class="entry">
         <div>
           <h3>Something Lurking in the Dark</h3>
