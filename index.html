@@ -66,6 +66,8 @@ h2{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-h
 #v-about .col{max-width:520px}
 #v-about .col p:not(.intro){font-size:16px;line-height:1.8}
 #v-about .pair{align-items:start}
+.about-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);max-width:880px;margin-top:clamp(48px,7vw,88px)}
+.about-photos img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 #v-about .col b{font-weight:500;color:var(--ink)}
 @media(min-width:761px){#v-about .portrait{position:sticky;top:44px}}
 .work{max-width:760px}
@@ -213,6 +215,10 @@ main{margin:0;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 72px max
         <p>She holds an MFA in Film and TV Production from the <b>USC School of Cinematic Arts</b>, where she was an <b>Annenberg Sound Fellow</b>, and a BFA in Fine Art from <b>Fisk University</b>.</p>
         <p>She is based in New York where she lives with her husband and adorable little daughter.</p>
       </div>
+    </div>
+    <div class="about-photos">
+      <img src="images/contact-ambies.jpg?v=5" alt="Tracy Egbas on the red carpet at the Ambies in a sequined gown" loading="lazy">
+      <img src="images/contact-usc.jpg?v=5" alt="Tracy Egbas smiling as she speaks into a microphone in a crowd" loading="lazy">
     </div>
   </section>
 
